@@ -1,0 +1,32 @@
+[
+ {
+  "id": "IESCO_0004",
+  "file": "IESCO_0004.jpg",
+  "image": "/samples/IESCO_0004.jpg",
+  "thumb": "/samples/IESCO_0004.thumb.webp"
+ },
+ {
+  "id": "KESC_0004",
+  "file": "KESC_0004.png",
+  "image": "/samples/KESC_0004.jpg",
+  "thumb": "/samples/KESC_0004.thumb.webp"
+ },
+ {
+  "id": "KESC_0008",
+  "file": "KESC_0008.png",
+  "image": "/samples/KESC_0008.jpg",
+  "thumb": "/samples/KESC_0008.thumb.webp"
+ },
+ {
+  "id": "LESCO_0005",
+  "file": "LESCO_0005.png",
+  "image": "/samples/LESCO_0005.jpg",
+  "thumb": "/samples/LESCO_0005.thumb.webp"
+ },
+ {
+  "id": "LESCO_0006",
+  "file": "LESCO_0006.png",
+  "image": "/samples/LESCO_0006.jpg",
+  "thumb": "/samples/LESCO_0006.thumb.webp"
+ }
+]

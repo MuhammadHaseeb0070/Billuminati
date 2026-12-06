@@ -1,0 +1,31 @@
+# dependencies
+node_modules
+/.pnp
+.pnp.*
+
+# testing
+/coverage
+
+# next.js
+.next
+/out/
+/build
+
+# env files — never commit real keys
+.env
+.env.local
+.env*.local
+!.env.example
+
+# local caches (CLI resumes from here)
+.cache
+
+# vercel
+.vercel
+
+# misc
+.DS_Store
+*.pem
+npm-debug.log*
+*.tsbuildinfo
+next-env.d.ts

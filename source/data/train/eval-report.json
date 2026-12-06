@@ -1,0 +1,141 @@
+{
+  "IESCO_0004": {
+    "level1": {
+      "provider": "IESCO",
+      "tariff": "A-1A(01)",
+      "sanctioned_load_kw": 3,
+      "bill_month": "2026-09",
+      "reading_date": "2026-09-25",
+      "issue_date": "2026-09-26",
+      "due_date": "2026-10-08",
+      "previous_reading": 9301,
+      "current_reading": 9459,
+      "units_consumed": 158,
+      "charges": [
+        {
+          "type": "energy",
+          "amount": 6102
+        },
+        {
+          "type": "subsidy",
+          "amount": -3332
+        },
+        {
+          "type": "fpa",
+          "amount": 267
+        }
+      ],
+      "total_charges": 2770,
+      "taxes": [],
+      "total_taxes": 498,
+      "current_bill": 3267,
+      "arrears": 0,
+      "payable_within_due_date": 3535,
+      "payable_after_due_date": 3812
+    },
+    "labels": {
+      "charges": [
+        "Total Electricity Charges",
+        "Subsidies",
+        "Total FPA"
+      ],
+      "taxes": []
+    },
+    "history": [
+      {
+        "month": "2025-09",
+        "monthLabel": "Sep25",
+        "units": 20,
+        "amount": 215,
+        "payment": 215
+      },
+      {
+        "month": "2025-10",
+        "monthLabel": "Oct25",
+        "units": 163,
+        "amount": 1930,
+        "payment": 1930
+      },
+      {
+        "month": "2025-11",
+        "monthLabel": "Nov25",
+        "units": 148,
+        "amount": 1971,
+        "payment": 1971
+      },
+      {
+        "month": "2025-12",
+        "monthLabel": "Dec25",
+        "units": 102,
+        "amount": 1357,
+        "payment": 1357
+      },
+      {
+        "month": "2026-01",
+        "monthLabel": "Jan26",
+        "units": 105,
+        "amount": 1415,
+        "payment": 1415
+      },
+      {
+        "month": "2026-02",
+        "monthLabel": "Feb26",
+        "units": 116,
+        "amount": 2016,
+        "payment": 2016
+      },
+      {
+        "month": "2026-03",
+        "monthLabel": "Mar26",
+        "units": 104,
+        "amount": 2665,
+        "payment": 2665
+      },
+      {
+        "month": "2026-04",
+        "monthLabel": "Apr26",
+        "units": 133,
+        "amount": 3130,
+        "payment": 3130
+      },
+      {
+        "month": "2026-05",
+        "monthLabel": "May26",
+        "units": 176,
+        "amount": 3634,
+        "payment": 3634
+      },
+      {
+        "month": "2026-06",
+        "monthLabel": "Jun26",
+        "units": 197,
+        "amount": 894,
+        "payment": 3600
+      },
+      {
+        "month": "2026-07",
+        "monthLabel": "Jul26",
+        "units": 110,
+        "amount": 566,
+        "payment": 0
+      },
+      {
+        "month": "2026-08",
+        "monthLabel": "Aug26",
+        "units": 47,
+        "amount": 3198,
+        "payment": 3198
+      }
+    ],
+    "checks": [
+      "C1:pass",
+      "C2:fail",
+      "C3:skipped",
+      "C4:pass",
+      "C5:fail",
+      "C6:pass",
+      "C7:pass",
+      "C8:pass"
+    ]
+  }
+}

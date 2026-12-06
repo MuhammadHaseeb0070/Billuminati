@@ -1,0 +1,211 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ---------- Tokens (spec 7.2) ---------- */
+:root {
+  --bg: #f7f5f0;
+  --surface: #ffffff;
+  --surface-2: #efece4;
+  --line: #e2ded4;
+  --ink: #14161a;
+  --ink-2: #50545c;
+  --ink-3: #6f747d; /* darkened from #80858E so captions pass AA on --bg */
+  --volt: #ffc21a;
+  --volt-ink: #6e4a00;
+  --credit: #0e7a5f;
+  --alert: #b93c0b;
+  --volt-wash: rgba(255, 194, 26, 0.22);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --shadow-float: 0 12px 40px -12px rgba(20, 22, 26, 0.28);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #0e0f12;
+  --surface: #16181d;
+  --surface-2: #1d2026;
+  --line: #2a2e36;
+  --ink: #f2f1ec;
+  --ink-2: #b4b7be;
+  --ink-3: #8b9099; /* lightened from #7D828B for AA on --surface */
+  --volt: #ffc94a;
+  --volt-ink: #ffd978;
+  --credit: #3bc79b;
+  --alert: #f08a5d;
+  --volt-wash: rgba(255, 201, 74, 0.16);
+  --shadow-float: 0 16px 48px -12px rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-volt: var(--volt);
+  --color-volt-ink: var(--volt-ink);
+  --color-credit: var(--credit);
+  --color-alert: var(--alert);
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-urdu: var(--font-nastaliq), "Noto Nastaliq Urdu", serif;
+  --radius-card: 16px;
+  --radius-ctl: 12px;
+  --text-xs: 13px;
+  --text-sm: 15px;
+  --text-md: 17px;
+  --text-lg: 22px;
+  --text-xl: 28px;
+  --text-hero: 40px;
+}
+
+/* ---------- Base ---------- */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--volt);
+  color: #14161a;
+}
+
+/* Visible 2px volt focus ring, offset on ink for contrast (spec 9.3) */
+:focus-visible {
+  outline: 2px solid var(--volt);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--ink);
+  border-radius: 6px;
+}
+:where(button, a, [role="button"], input, textarea, select):focus:not(:focus-visible) {
+  outline: none;
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "zero" 0;
+  letter-spacing: -0.01em;
+}
+.display {
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.urdu {
+  font-family: var(--font-urdu);
+  direction: rtl;
+  line-height: 2;
+  text-align: right;
+}
+
+/* The signature: a highlighter swipe on paper. Drawn once, left to right. */
+.highlight {
+  background-image: linear-gradient(transparent 58%, var(--volt) 58%, var(--volt) 92%, transparent 92%);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  padding: 0 0.08em;
+  margin: 0 -0.08em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.highlight-draw {
+  animation: swipe 720ms var(--ease) 180ms both;
+}
+@keyframes swipe {
+  from { background-size: 0% 100%; }
+  to { background-size: 100% 100%; }
+}
+
+/* Volt scan line sweeping down the bill while it's read */
+.scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--volt);
+  box-shadow: 0 0 0 1px rgba(255, 194, 26, 0.25), 0 -24px 32px -8px rgba(255, 194, 26, 0.28);
+  animation: scan 2.4s var(--ease) infinite;
+}
+@keyframes scan {
+  0% { top: 0%; opacity: 0; }
+  8% { opacity: 1; }
+  92% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+/* Streaming caret */
+.caret::after {
+  content: "";
+  display: inline-block;
+  width: 0.5ch;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background: var(--volt);
+  animation: blink 1s steps(2, start) infinite;
+}
+@keyframes blink { to { visibility: hidden; } }
+
+/* Flash when a chip points at a row */
+.source-flash {
+  animation: flash 1.6s var(--ease);
+}
+@keyframes flash {
+  0%, 30% { background-color: var(--volt-wash); box-shadow: inset 3px 0 0 var(--volt); }
+  100% { background-color: transparent; box-shadow: inset 3px 0 0 transparent; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--surface-2) 0%, var(--line) 50%, var(--surface-2) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+  border-radius: 8px;
+}
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+/* Markdown answers */
+.answer-md p { margin: 0 0 0.6em; }
+.answer-md p:last-child { margin-bottom: 0; }
+.answer-md ul, .answer-md ol { margin: 0.4em 0 0.6em; padding-left: 1.2em; }
+.answer-md ul { list-style: disc; }
+.answer-md ol { list-style: decimal; }
+.answer-md li { margin: 0.15em 0; }
+.answer-md li::marker { color: var(--ink-3); }
+.answer-md strong { font-weight: 600; }
+.answer-md code { font-family: var(--font-mono); font-size: 0.9em; background: var(--surface-2); padding: 0.05em 0.35em; border-radius: 6px; }
+.answer-md .table-wrap { overflow-x: auto; margin: 0.5em 0; border: 1px solid var(--line); border-radius: 12px; }
+.answer-md table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.answer-md th, .answer-md td { padding: 6px 10px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+.answer-md tr:last-child td { border-bottom: 0; }
+.answer-md th { font-weight: 600; color: var(--ink-2); background: var(--surface-2); }
+.answer-md td { font-variant-numeric: tabular-nums; }
+
+.scroll-thin { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+.pb-safe { padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+  .scanline { display: none; }
+  .highlight-draw { animation: none; }
+}

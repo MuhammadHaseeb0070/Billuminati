@@ -1,0 +1,286 @@
+{
+  "startedAt": "2026-12-06T19:40:50.210Z",
+  "finishedAt": "2026-12-06T19:40:51.544Z",
+  "model": "google/gemini-3.1-flash-lite",
+  "answerModel": "deepseek/deepseek-v4.1-flash-1017",
+  "votes": 1,
+  "bills": [
+    {
+      "billId": "IESCO_0002",
+      "fileName": "IESCO_0002.jpg",
+      "status": "ok",
+      "answers": {
+        "total": 12,
+        "ok": 12,
+        "fallback": 0,
+        "revised": 0,
+        "unsupported": 0
+      },
+      "cached": true,
+      "extractMs": 708,
+      "checks": {
+        "passed": 6,
+        "failed": 1,
+        "applicable": 7,
+        "failedIds": [
+          "C5"
+        ]
+      },
+      "reread": {
+        "fields": [
+          "current_bill",
+          "arrears",
+          "payable_within_due_date"
+        ],
+        "accepted": []
+      },
+      "answerMs": 40
+    },
+    {
+      "billId": "IESCO_0003",
+      "fileName": "IESCO_0003.png",
+      "status": "ok",
+      "answers": {
+        "total": 12,
+        "ok": 12,
+        "fallback": 0,
+        "revised": 0,
+        "unsupported": 0
+      },
+      "cached": true,
+      "extractMs": 860,
+      "checks": {
+        "passed": 8,
+        "failed": 0,
+        "applicable": 8,
+        "failedIds": []
+      },
+      "reread": null,
+      "answerMs": 39
+    },
+    {
+      "billId": "IESCO_0005",
+      "fileName": "IESCO_0005.png",
+      "status": "ok",
+      "answers": {
+        "total": 12,
+        "ok": 12,
+        "fallback": 0,
+        "revised": 0,
+        "unsupported": 0
+      },
+      "cached": true,
+      "extractMs": 641,
+      "checks": {
+        "passed": 5,
+        "failed": 2,
+        "applicable": 7,
+        "failedIds": [
+          "C2",
+          "C4"
+        ]
+      },
+      "reread": {
+        "fields": [
+          "charges",
+          "total_charges"
+        ],
+        "accepted": []
+      },
+      "answerMs": 213
+    },
+    {
+      "billId": "KESC_0002",
+      "fileName": "KESC_0002.png",
+      "status": "ok",
+      "answers": {
+        "total": 12,
+        "ok": 12,
+        "fallback": 0,
+        "revised": 0,
+        "unsupported": 0
+      },
+      "cached": true,
+      "extractMs": 917,
+      "checks": {
+        "passed": 8,
+        "failed": 0,
+        "applicable": 8,
+        "failedIds": []
+      },
+      "reread": null,
+      "answerMs": 26
+    },
+    {
+      "billId": "KESC_0003",
+      "fileName": "KESC_0003.png",
+      "status": "ok",
+      "answers": {
+        "total": 12,
+        "ok": 12,
+        "fallback": 0,
+        "revised": 0,
+        "unsupported": 0
+      },
+      "cached": true,
+      "extractMs": 950,
+      "checks": {
+        "passed": 8,
+        "failed": 0,
+        "applicable": 8,
+        "failedIds": []
+      },
+      "reread": null,
+      "answerMs": 55
+    },
+    {
+      "billId": "KESC_0005",
+      "fileName": "KESC_0005.png",
+      "status": "ok",
+      "answers": {
+        "total": 12,
+        "ok": 12,
+        "fallback": 0,
+        "revised": 0,
+        "unsupported": 0
+      },
+      "cached": true,
+      "extractMs": 1009,
+      "checks": {
+        "passed": 7,
+        "failed": 1,
+        "applicable": 8,
+        "failedIds": [
+          "C1"
+        ]
+      },
+      "reread": {
+        "fields": [
+          "previous_reading",
+          "current_reading",
+          "units_consumed",
+          "multiplying_factor"
+        ],
+        "accepted": []
+      },
+      "answerMs": 31
+    },
+    {
+      "billId": "KESC_0006",
+      "fileName": "KESC_0006.png",
+      "status": "ok",
+      "answers": {
+        "total": 12,
+        "ok": 12,
+        "fallback": 0,
+        "revised": 0,
+        "unsupported": 0
+      },
+      "cached": true,
+      "extractMs": 1042,
+      "checks": {
+        "passed": 8,
+        "failed": 0,
+        "applicable": 8,
+        "failedIds": []
+      },
+      "reread": null,
+      "answerMs": 26
+    },
+    {
+      "billId": "LESCO_0001",
+      "fileName": "LESCO_0001.png",
+      "status": "ok",
+      "answers": {
+        "total": 12,
+        "ok": 12,
+        "fallback": 0,
+        "revised": 0,
+        "unsupported": 0
+      },
+      "cached": true,
+      "extractMs": 1074,
+      "checks": {
+        "passed": 8,
+        "failed": 0,
+        "applicable": 8,
+        "failedIds": []
+      },
+      "reread": null,
+      "answerMs": 65
+    },
+    {
+      "billId": "LESCO_0002",
+      "fileName": "LESCO_0002.png",
+      "status": "ok",
+      "answers": {
+        "total": 12,
+        "ok": 12,
+        "fallback": 0,
+        "revised": 0,
+        "unsupported": 0
+      },
+      "cached": true,
+      "extractMs": 1174,
+      "checks": {
+        "passed": 6,
+        "failed": 1,
+        "applicable": 7,
+        "failedIds": [
+          "C5"
+        ]
+      },
+      "reread": {
+        "fields": [
+          "current_bill",
+          "arrears",
+          "payable_within_due_date"
+        ],
+        "accepted": []
+      },
+      "answerMs": 24
+    },
+    {
+      "billId": "LESCO_0008",
+      "fileName": "LESCO_0008.png",
+      "status": "ok",
+      "answers": {
+        "total": 12,
+        "ok": 12,
+        "fallback": 0,
+        "revised": 0,
+        "unsupported": 0
+      },
+      "cached": true,
+      "extractMs": 1146,
+      "checks": {
+        "passed": 6,
+        "failed": 2,
+        "applicable": 8,
+        "failedIds": [
+          "C4",
+          "C5"
+        ]
+      },
+      "reread": {
+        "fields": [
+          "current_bill",
+          "arrears",
+          "payable_within_due_date"
+        ],
+        "accepted": []
+      },
+      "answerMs": 24
+    }
+  ],
+  "usage": {
+    "promptTokens": 0,
+    "completionTokens": 0,
+    "costUsd": 0,
+    "calls": 0
+  },
+  "validation": {
+    "level1Rows": 10,
+    "level2Rows": 120
+  }
+}
